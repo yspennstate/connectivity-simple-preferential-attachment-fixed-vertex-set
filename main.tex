@@ -1,0 +1,336 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,array,graphicx,caption,placeins,microtype}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xurl}
+
+\captionsetup{font=small,labelfont=bf,skip=7pt}
+\setlength{\emergencystretch}{1.5em}
+
+\hypersetup{
+  pdftitle={Connectivity of simple preferential attachment on a fixed vertex set},
+  pdfauthor={Yitzchak Shmalo},
+  pdfsubject={Sharp connectivity hitting-time distribution for alpha>1, saturation at density 1 for 0<alpha<1, and subquadratic disconnection at alpha=1 in simple preferential attachment without vertex growth}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Pp}{\mathbb{P}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\fall}[2]{(#1)_{#2}}
+\newcommand{\rise}[2]{#1^{\overline{#2}}}
+
+\title[Connectivity of simple preferential attachment]{Connectivity of simple preferential attachment on a fixed vertex set}
+\author{Yitzchak Shmalo}
+\address{Einstein Institute of Mathematics, The Hebrew University of Jerusalem, Jerusalem, Israel}
+\email{yspennstate@gmail.com}
+\subjclass[2020]{05C80, 60C05, 60J27}
+\keywords{Preferential attachment, fixed vertex set, simple random graphs, connectivity threshold, Gumbel law, continuous-time embedding}
+
+\begin{document}
+
+\begin{abstract}
+Consider the simple graph process on $n$ fixed vertices that starts empty and repeatedly adds a missing unordered edge $u v$ with probability proportional to $(d_u + \alpha)(d_v + \alpha)$, where $d_v$ is the current degree and $\alpha > 0$ is fixed. Addressing an open question of Janson and Warnke, we determine the connectivity hitting count $T_n$ directly in the simple model across all three parameter regimes. For $\alpha > 1$, $T_n / n^{1 + 1/\alpha}$ converges in distribution to the Fr\'echet law $\exp\{-(\alpha / (2x))^\alpha\}$ ($x > 0$). For $0 < \alpha < 1$, connectivity occurs only at edge density tending to $1$: $T_n / \binom{n}{2} \xrightarrow{\Pp} 1$. For $\alpha = 1$, the graph remains disconnected with high probability at every subquadratic edge count $m = o(n^2)$. The proof embeds the process in a continuous-time chain that has a universal Gumbel connectivity law at $(\log n + c)/\alpha$ for every fixed $\alpha > 0$, combined with subquadratic weight-growth estimates and a dense-graph saturation bound.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction and main results}\label{sec:intro}
+
+Fix a real parameter $\alpha > 0$ and an integer $n \ge 2$, and start from the empty simple graph $G_{n, 0}$ on $[n]$. Given $G_{n, m}$ with $m < N := \binom{n}{2}$ edges and vertex degrees $d_v$, select a missing unordered pair $u v \notin E(G_{n, m})$ with probability proportional to $(d_u + \alpha)(d_v + \alpha)$ and add it to form $G_{n, m + 1}$. Write
+\[
+T_n = \min\{m : G_{n, m} \text{ is connected}\}
+\]
+for the connectivity hitting count. All limits below send $n \to \infty$ at fixed $\alpha > 0$.
+
+Janson and Warnke~\cite[Section~5.3]{JW2021} established the giant-component threshold $\alpha n / (2(\alpha + 1))$ and simple-to-multigraph transfer for $m = O(n)$ in this model, and posed connectivity of the \emph{simple} process as an open question (for the multigraph version, Pittel~\cite[Theorem~2]{Pittel2010} had identified the scale $n^{1 + 1/\alpha}$). Subsequently, Maitra~\cite[Section~4.1]{Maitra2025} proved disconnection of the unipartite simple process up to $\lfloor n^{1 + \delta} \rfloor$ edges for $0 < \delta < 1/(4 + \alpha)$ (and studied the bipartite model), while Chen~\cite{Chen2026} studied the subcritical largest component. Here we work directly with the simple graph process without multigraph transfer and establish sharp connectivity laws across all three regimes.
+
+\begin{theorem}[Connectivity across the three parameter regimes]\label{thm:main}
+Let $\alpha > 0$ be fixed and $N = \binom{n}{2}$.
+\begin{enumerate}
+\item If $\alpha > 1$, then for every $x > 0$,
+\[
+\lim_{n \to \infty} \Pp\bigl(T_n \le \lfloor x n^{1 + 1/\alpha} \rfloor\bigr) = \exp\!\left\{-\left(\frac{\alpha}{2x}\right)^\alpha\right\}.
+\]
+In particular, $G_{n, m}$ is disconnected with high probability if $m / n^{1 + 1/\alpha} \to 0$ and connected with high probability if $m / n^{1 + 1/\alpha} \to \infty$.
+\item If $0 < \alpha < 1$, then $T_n / N \xrightarrow{\Pp} 1$.
+\item If $\alpha = 1$ and $m = o(n^2)$, then $G_{n, m}$ is disconnected with high probability. Deterministically, $T_n \le \binom{n - 1}{2} + 1$ for every $n \ge 2$.
+\end{enumerate}
+\end{theorem}
+
+Intuitively, why does connectivity jump from a subquadratic scale $n^{1 + 1/\alpha}$ for $\alpha > 1$ all the way to full edge density $1$ for $0 < \alpha < 1$? Embed $G_{n, m}$ as the jump chain of a continuous-time simple graph $H(s)$ that adds each missing edge $u v$ at rate $q_{u v} = w_u w_v / W$, where $w_v = d_v + \alpha$ and $W = \sum_v w_v = n \alpha + 2 |E(H)|$. In this natural clock, each isolated vertex loses isolation at rate $\approx \alpha$, so the last isolate disappears—and $H(s)$ becomes connected with a universal Gumbel law—at time $s \approx (\log n + c)/\alpha$ for \emph{every} $\alpha > 0$ (Theorem~\ref{thm:clock}). Meanwhile, the total weight $W(s)$ grows like $n \alpha e^s$ until it hits the quadratic saturation barrier $n^2$ around time $s \approx \log n$. When $\alpha > 1$, connectivity occurs at $(\log n)/\alpha < \log n$, well below saturation, translating the Gumbel clock into the Fr\'echet edge-count law (Figure~\ref{fig:law}). When $0 < \alpha < 1$, time $(\log n)/\alpha$ lies strictly past $\log n$, so the nonisolated bulk saturates to edge density $1$ while isolated vertices still persist (Figure~\ref{fig:phase}).
+
+Section~\ref{sec:ctmc} introduces the continuous-time embedding and proves the subquadratic weight-growth and isolate factorial-moment bounds. Section~\ref{sec:clock} proves the universal Gumbel connectivity theorem in continuous time. Section~\ref{sec:subquad} transfers to discrete edge counts for $\alpha \ge 1$ and gives an explicit finite-$n$ bound. Section~\ref{sec:sat} proves dense-graph saturation past $\log n$ and completes Theorem~\ref{thm:main}(2). Section~\ref{sec:checks} records exact finite-state calculations, a nonuniformity witness conditional on degrees, archived Gillespie illustrations, and open questions.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\linewidth]{figures/fig1_connectivity_law_alpha_gt1.pdf}
+\caption{Subquadratic connectivity law for $\alpha = 2$ (left) and $\alpha = 4$ (right). Colored step functions show empirical CDFs of $T_n / n^{1 + 1/\alpha}$ across 204 archived Gillespie runs per panel ($80, 60, 40, 24$ runs at $n = 32, 64, 128, 256$); black curves plot the exact limiting law $F_\alpha(x) = \exp\{-(\alpha/(2x))^\alpha\}$ (not fitted).}
+\label{fig:law}
+\end{figure}
+
+\section{Continuous-time embedding and moment estimates}\label{sec:ctmc}
+
+Write $\fall{z}{r} = z(z - 1)\cdots(z - r + 1)$ and $\rise{z}{r} = z(z + 1)\cdots(z + r - 1)$ (equal to $1$ for $r = 0$). Let $H(s)$ be the continuous-time Markov chain starting from the empty graph on $[n]$ that adds each nonedge $u v$ at rate
+\begin{equation}\label{eq:rates}
+q_{u v}(H) = \frac{w_u w_v}{W}, \qquad w_v = d_v + \alpha, \qquad W = \sum_{v = 1}^n w_v = n \alpha + 2|E(H)|,
+\end{equation}
+absorbing at $K_n$. Writing $Z = \sum_{u < v,\, u v \notin E(H)} w_u w_v$ and $Q = Z / W$, the jump probabilities $q_{u v} / Q = w_u w_v / Z$ match $G_{n, m}$ identically. Let $I(s)$ be the number of isolated vertices in $H(s)$ and $\tau_n$ its connectivity time. Define
+\[
+D = \sum_{v = 1}^n w_v^2 + 2 \sum_{u v \in E(H)} w_u w_v, \qquad S_r = \sum_{v = 1}^n \rise{w_v}{r} \quad (r \ge 1).
+\]
+Then the degree-increment rate $\lambda_v$ of vertex $v$ and total edge-addition rate satisfy
+\begin{equation}\label{eq:generators}
+\lambda_v = w_v \left(1 - \frac{w_v + \sum_{u \sim v} w_u}{W}\right) \le w_v, \qquad \sum_{u < v,\, u v \notin E(H)} q_{u v} = \frac{1}{2}\left(W - \frac{D}{W}\right).
+\end{equation}
+Using $2 w_u w_v \le w_u^2 + w_v^2$ on each existing edge yields $D \le \sum_v (d_v + 1) w_v^2 \le \sum_v (w_v + 1) w_v^2 \le S_3$. Moreover, since $\rise{(w + 1)}{r} - \rise{w}{r} = r \rise{w}{r} / w$,~\eqref{eq:generators} implies that $e^{-r s} \rise{w_v(s)}{r}$ is a nonnegative supermartingale and
+\begin{equation}\label{eq:moments}
+\E S_r(s) \le n \rise{\alpha}{r} e^{r s} \qquad (r \ge 1, \; s \ge 0).
+\end{equation}
+
+\begin{lemma}[Subquadratic exponential weight growth]\label{lem:growth}
+For every $0 < \eta \le 1/2$ and $s \ge 0$,
+\begin{equation}\label{eq:growthbound}
+\Pp\left(\sup_{0 \le u \le s} \left|\frac{W(u)}{n \alpha e^u} - 1\right| \ge \eta\right) \le \frac{8}{\eta^2 n \alpha} + \frac{4(\alpha + 1)(\alpha + 2)(e^s - 1)}{\eta n \alpha}.
+\end{equation}
+In particular, if $e^{s_n} = o(n)$, then $\sup_{0 \le u \le s_n} |W(u)/(n \alpha e^u) - 1| \xrightarrow{\Pp} 0$.
+\end{lemma}
+
+\begin{proof}
+In the semimartingale decomposition $\mathrm{d}W = (W - D/W)\,\mathrm{d}s + \mathrm{d}M$, each edge arrival increases $W$ by $2$, so $M$ has predictable quadratic-variation density $4 \sum q_{u v} \le 2 W$. Setting $L(s) = \int_0^s e^{-u}\,\mathrm{d}M(u)$, we obtain $\E L(s)^2 \le \int_0^s 2 e^{-2u} \E W(u)\,\mathrm{d}u \le 2 n \alpha$ from~\eqref{eq:moments}. Integrating $\mathrm{d}(e^{-u} W(u))$ gives
+\[
+e^{-s} W(s) = n \alpha + L(s) - A(s), \qquad A(s) = \int_0^s e^{-u} \frac{D(u)}{W(u)}\,\mathrm{d}u.
+\]
+Let $\sigma$ be the exit time from the band in~\eqref{eq:growthbound}; before $\sigma$ we have $W(u) \ge \frac{1}{2} n \alpha e^u$, so $D \le S_3$ and~\eqref{eq:moments} give
+\[
+\E A(s \wedge \sigma) \le \frac{2}{n \alpha} \int_0^s e^{-2u} \E S_3(u)\,\mathrm{d}u \le 2(\alpha + 1)(\alpha + 2)(e^s - 1).
+\]
+Exit by time $s$ forces either $\sup_{u \le s} |L(u)| \ge \frac{1}{2} \eta n \alpha$ or $A(s \wedge \sigma) \ge \frac{1}{2} \eta n \alpha$; applying Doob's $L^2$ inequality to $L$ and Markov's inequality to $A(s \wedge \sigma)$ yields~\eqref{eq:growthbound}.
+\end{proof}
+
+\begin{lemma}[Factorial moments of isolated vertices]\label{lem:isolates}
+For every $1 \le r \le n$ and $s \ge 0$,
+\begin{equation}\label{eq:isomom}
+\fall{n}{r} e^{-r \alpha s} \le \E \fall{I(s)}{r} \le \fall{n}{r} \exp\!\left(-r \alpha s + \frac{\alpha r (r + 1) s}{2n}\right).
+\end{equation}
+Hence if $s = O(\log n)$ and $\mu_n = n e^{-\alpha s} \to \infty$, then $I(s)/\mu_n \xrightarrow{\Pp} 1$, while at $s = (\log n + c)/\alpha$, $I(s) \Rightarrow \operatorname{Poisson}(e^{-c})$.
+\end{lemma}
+
+\begin{proof}
+While a fixed set of $r$ vertices remains isolated, its edges to the complement have rate $r \alpha (W - r \alpha)/W$ and internal edges have rate $\binom{r}{2}\alpha^2 / W$, giving total exit hazard
+\[
+h_r = r \alpha - \frac{\alpha^2 r(r + 1)}{2 W} \in \left[r \alpha - \frac{\alpha r(r + 1)}{2n}, \; r \alpha\right],
+\]
+since $W \ge n \alpha$. Integrating $h_r$ over $[0, s]$ and summing over $\fall{n}{r}$ ordered $r$-tuples gives~\eqref{eq:isomom}. When $\mu_n \to \infty$ with $s = O(\log n)$, $\operatorname{Var}(I)/(\E I)^2 \le \mu_n^{-1} + e^{3 \alpha s / n} - 1 = o(1)$, yielding concentration; at $s = (\log n + c)/\alpha$, $\E\fall{I(s)}{r} \to e^{-r c}$ for every fixed $r$, yielding $\operatorname{Poisson}(e^{-c})$ (and $\Pp(I(s) = 0) \to \exp(-e^{-c})$).
+\end{proof}
+
+\section{Universal Gumbel connectivity in the continuous clock}\label{sec:clock}
+
+\begin{theorem}[Continuous-time connectivity law]\label{thm:clock}
+For every fixed $\alpha > 0$ and every $c \in \R$,
+\[
+\lim_{n \to \infty} \Pp\left(\tau_n \le \frac{\log n + c}{\alpha}\right) = \exp(-e^{-c}).
+\]
+\end{theorem}
+
+\begin{proof}
+Fix a set $A \subset [n]$ of size $k \le n/2$. While no edge crosses the cut $(A, A^c)$, put $X = \sum_{v \in A} w_v \ge k \alpha$ and $Y = \sum_{v \notin A} w_v \ge (n - k)\alpha$. The crossing rate $X Y / (X + Y)$ is strictly increasing in both positive arguments, hence at least
+\[
+h_k^0 = \frac{\alpha k (n - k)}{n},
+\]
+so $\Pp(\text{no edge crosses } (A, A^c) \text{ by } s) \le e^{-h_k^0 s}$.
+
+For fixed $2 \le k < K$, a component on $A$ must also acquire at least one internal edge. Suppress all transitions crossing $(A, A^c)$ while keeping every other transition rate (including the denominator $W$) unchanged. By the killed-chain Radon--Nikodym identity on a finite state space, each noncrossing path up to time $s$ has original probability equal to its suppressed-chain probability times $\exp(-\int_0^s X Y / (X + Y)\,\mathrm{d}u) \le e^{-h_k^0 s}$. In the suppressed chain, every $v \in A$ has degree at most $k - 1$, so the internal edge-addition rate in $A$ is at most $b_{n, k} = \binom{k}{2}(k - 1 + \alpha)^2 / (n \alpha)$. Hence
+\[
+\Pp(A \text{ is a component at } s) \le e^{-h_k^0 s} b_{n, k} s.
+\]
+At $s = (\log n + c)/\alpha$, summing over $2 \le k < K$ and $\binom{n}{k}$ sets gives $O_{K, \alpha, c}(\log n / n)$.
+
+For $K \le k \le n / \log n$, the cut bound alone yields
+\[
+\binom{n}{k} e^{-h_k^0 s} \le \left[\frac{e}{k} \exp\!\left(\frac{k \log n}{n} - c\Bigl(1 - \frac{k}{n}\Bigr)\right)\right]^k \le \left(\frac{e^{3 + |c|}}{k}\right)^k
+\]
+for large $n$, whose tail vanishes as $K \to \infty$. For $n / \log n < k \le n / 2$, we have $\binom{n}{k} e^{-h_k^0 s} \le \bigl(e \log n \cdot e^{-(\log n + c)/2}\bigr)^k$, summing to $o(1)$. Thus with probability $1 - o(1)$, $H(s)$ has no component of size in $[2, n/2]$, so connectivity coincides with $\{I(s) = 0\}$ and Lemma~\ref{lem:isolates} finishes the proof.
+\end{proof}
+
+\section{Discrete-time transfer for $\alpha \ge 1$ and finite lower bound}\label{sec:subquad}
+
+When $\alpha > 1$, let $a_n = n^{1 + 1/\alpha}$ and $s_n(c) = (\log n + c)/\alpha$. Since $e^{s_n(c)} = e^{c/\alpha} n^{1/\alpha} = o(n)$, Lemma~\ref{lem:growth} gives $|E(H(s_n(c)))| / a_n \xrightarrow{\Pp} \frac{\alpha}{2} e^{c/\alpha}$. Given $x > 0$, set $c = \alpha \log(2x / \alpha)$; for any $\varepsilon > 0$, with high probability $G_{n, \lfloor x a_n \rfloor}$ lies sandwiched between $H(s_n(c - \varepsilon))$ and $H(s_n(c + \varepsilon))$. By monotonicity of connectivity, Theorem~\ref{thm:clock}, and letting $\varepsilon \downarrow 0$, we obtain Theorem~\ref{thm:main}(1).
+
+When $\alpha = 1$ and $m = o(n^2)$, take $s = \log(1 + 2m/n) + 1$, so $e^s = o(n)$. Lemma~\ref{lem:growth} implies $|E(H(s))| \ge m$ with high probability while Lemma~\ref{lem:isolates} implies $I(s) \to \infty$ in probability (since $n e^{-s} = n / (e(1 + 2m/n)) \to \infty$), proving disconnection. Deterministically, every disconnected simple graph has component sizes summing to $n$ and therefore at most $\binom{n - 1}{2}$ edges, proving Theorem~\ref{thm:main}(3).
+
+\begin{proposition}[Explicit finite-$n$ lower bound]\label{prop:finite}
+For all $n \ge 2$, $0 \le m \le N$, and $s_m = \log(2 + 4m/(n \alpha))$,
+\[
+\Pp(T_n \le m) \le \frac{32}{n \alpha} + \frac{8(\alpha + 1)(\alpha + 2)(e^{s_m} - 1)}{n \alpha} + \frac{e^{\alpha s_m}}{n} + e^{3 \alpha s_m / n} - 1.
+\]
+For $\alpha = 1$, this simplifies to $\Pp(T_n \le m) \le \frac{82}{n} + \frac{196 m}{n^2} + \exp\!\bigl(\frac{3 \log(2 + 4m/n)}{n}\bigr) - 1$.
+\end{proposition}
+
+\begin{proof}
+Since $\frac{1}{2} n \alpha e^{s_m} = n \alpha + 2m$, Lemma~\ref{lem:growth} with $\eta = 1/2$ bounds $\Pp(|E(H(s_m))| < m)$ by the first two terms; on the complementary event $\{T_n \le m\} \subseteq \{I(s_m) = 0\}$, bounded by $\operatorname{Var}(I(s_m))/(\E I(s_m))^2 \le \mu_n^{-1} + e^{3 \alpha s_m / n} - 1$ via Lemma~\ref{lem:isolates}.
+\end{proof}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\linewidth]{figures/fig2_phase_diagram_and_saturation.pdf}
+\caption{Connectivity edge density $T_n / \binom{n}{2}$ across all 1,020 archived Gillespie runs ($\alpha \in \{1/4, 1/2, 1, 2, 4\}$; $80, 60, 40, 24$ runs at $n = 32, 64, 128, 256$). (a) Sample medians and interquartile bars (25th--75th percentiles). (b) Medians versus $n$, illustrating saturation toward density $1$ for $\alpha < 1$ and decay toward $0$ for $\alpha > 1$.}
+\label{fig:phase}
+\end{figure}
+
+\section{Dense-graph saturation for $0 < \alpha < 1$}\label{sec:sat}
+
+\begin{lemma}[Early polynomial degrees]\label{lem:early}
+For every fixed $0 < \eta < 1/2$, at time $s_0 = (1 - \eta)\log n$, all but $o_{\Pp}(n)$ vertices have degree at least $n^{1 - 2\eta}$ in $H(s_0)$.
+\end{lemma}
+
+\begin{proof}
+Because $e^{-r u} \rise{w_v(u)}{r}$ is a nonnegative supermartingale, Doob's maximal inequality gives
+\[
+\Pp\Bigl(\sup_{u \ge 0} e^{-u} w_v(u) \ge B \log n\Bigr) \le \frac{\rise{\alpha}{r}}{(B \log n)^r}.
+\]
+Setting $r = \lceil \log n \rceil$ and choosing $B$ sufficiently large makes the union over all $v \in [n]$ have probability $o(1)$. Combined with Lemma~\ref{lem:growth} ($W(u) \ge \frac{1}{2} n \alpha e^u$ on $[0, s_0]$), the lost-rate fraction in~\eqref{eq:generators} satisfies
+\[
+\frac{w_v + \sum_{z \sim v} w_z}{W} \le \frac{(d_v + 1)\max_z w_z}{W} \le C_\alpha n^{-\eta} \log^2 n =: \varepsilon_n
+\]
+uniformly up to $s_0$, so $\lambda_v \ge (1 - \varepsilon_n)(d_v + \alpha)$. Coupling one fixed vertex's degree increments from below to a pure-birth chain $Y$ of rates $(1 - \varepsilon_n)(j + \alpha)$ up to the stopping time when either global bound fails (and extending $Y$ independently thereafter) bounds $\Pp(d_v(s_0) < n^{1 - 2\eta})$ by $\Pp(Y(s_0) < n^{1 - 2\eta}) + o(1)$. Since a unit-speed linear birth process with rates $j + \alpha$ satisfies $e^{-t}(Y_1(t) + \alpha) \Rightarrow \operatorname{Gamma}(\alpha, 1)$ (which has no atom at $0$) and $\varepsilon_n \log n \to 0$, we obtain $\Pp(d_v(s_0) < n^{1 - 2\eta}) \to 0$. Exchangeability and Markov's inequality conclude the proof.
+\end{proof}
+
+\begin{lemma}[Saturation after time $\log n$]\label{lem:dense}
+For every fixed $\delta > 0$, $|E(H((1 + \delta)\log n))| / N \xrightarrow{\Pp} 1$.
+\end{lemma}
+
+\begin{proof}
+Assume $0 < \delta \le 1$, set $\eta = \delta / 16$, fix large $C > 0$, and define $s_1 = \log n - C$, $c_0 = \alpha e^{-C} / 2$, $b = c_0 / 8 < 1/2$, $s_2 = (1 + \delta / 2)\log n$, and $s_3 = (1 + \delta)\log n$. By Lemma~\ref{lem:growth} ($\eta = 1/2$),
+\begin{equation}\label{eq:densefail}
+\Pp\bigl(W(s_1) < c_0 n^2\bigr) \le \frac{32}{n \alpha} + \frac{8(\alpha + 1)(\alpha + 2)}{\alpha} e^{-C}.
+\end{equation}
+On $\{W(s_1) \ge c_0 n^2\}$, $W(u) \ge c_0 n^2$ persists for all $u \ge s_1$. By Lemma~\ref{lem:early}, all but $o_{\Pp}(n)$ vertices already have degree at least $L = \lfloor n^{1 - 2\eta} \rfloor$ at $s_1 > s_0$. Any vertex of degree $d \le b n$ has lost-rate fraction at most $(d + 1)(2n)/(c_0 n^2) \le 1/4 + o(1) < 1/2$, hence degree-increment rate at least $(d + \alpha)/2$ until reaching $\lceil b n \rceil$. Conditional on $H(s_1)$, its hitting time from $L$ to $\lceil b n \rceil$ is stochastically dominated by a sum of independent exponentials of rates $(j + \alpha)/2$ ($L \le j < \lceil b n \rceil$), whose mean is at most $4 \eta \log n + O_{\alpha, b}(1) = \frac{\delta}{4}\log n + O(1) < s_2 - s_1$ and variance is $O_\alpha(1/L)$. By Chebyshev's and Markov's inequalities, the set $V_* = \{v : d_v(s_2) \ge b n\}$ has size $n - o_{\Pp}(n)$ outside the event~\eqref{eq:densefail}.
+
+Finally, for $u \in [s_2, s_3]$, every nonedge inside $V_*$ has arrival rate at least $b^2 n^2 / (n(n - 1 + \alpha)) \ge b^2 / 2$, so its survival probability through $s_3$ is at most $\exp(-(b^2/2)(s_3 - s_2)) = n^{-b^2 \delta / 4} \to 0$. Hence only $o_{\Pp}(n^2)$ pairs remain missing at $s_3$ outside~\eqref{eq:densefail}; letting $n \to \infty$ and then $C \to \infty$ proves the lemma.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}(2)]
+For $0 < \alpha < 1$, choose $\delta > 0$ with $\alpha(1 + \delta) < 1$ and put $s = (1 + \delta)\log n$. By Lemma~\ref{lem:isolates}, $I(s) > 0$ with high probability (so $T_n > |E(H(s))|$), while Lemma~\ref{lem:dense} gives $|E(H(s))| / N \xrightarrow{\Pp} 1$. Since $T_n \le N$, we conclude $T_n / N \xrightarrow{\Pp} 1$.
+\end{proof}
+
+\section{Exact finite checks, nonuniformity witness, and open questions}\label{sec:checks}
+
+Exact rational recursion for $2 \le n \le 5$ verifies every generator identity and refutes uniformity conditional on the labelled degree vector: at $n = 5$, $m = 4$, and $\alpha = 1$, both the path $3{-}0{-}1{-}2{-}4$ and the disjoint union of triangle $\{0, 1, 2\}$ plus edge $\{3, 4\}$ have degree vector $(2, 2, 2, 1, 1)$, yet
+\[
+\Pp(\text{path}) = \frac{313}{148200}, \qquad \Pp(\text{triangle} + \text{edge}) = \frac{973}{433200}, \qquad \frac{\Pp(\text{path})}{\Pp(\text{triangle} + \text{edge})} = \frac{11894}{12649} \ne 1
+\]
+(Figure~\ref{fig:clock}). Note also that isolated-vertex indicators are dependent at finite $n$ (for $n = 2$, both single-vertex and two-vertex isolation probabilities equal $e^{-\alpha s / 2}$), which is why Lemma~\ref{lem:isolates} works with factorial moments rather than independence.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\linewidth]{figures/fig3_nonuniformity_and_clock.pdf}
+\caption{Finite nonuniformity witness and continuous-time Gumbel clock. (a) Exact probabilities of two labelled graphs on $5$ vertices with identical degree vector $(2, 2, 2, 1, 1)$ at $m = 4, \alpha = 1$ (ratio $11894/12649 \ne 1$). (b) Limiting Gumbel CDF $\exp(-e^{-c})$ compared with 24 exact sparse matrix-exponential CTMC evaluations ($n = 2, 3, 4, 5$, $\alpha = 1$) and 24 archived $n = 256$ clock observations.}
+\label{fig:clock}
+\end{figure}
+
+Two separate Python programs (\texttt{explore.py} and \texttt{independent\_audit.py}) execute exact rational generator verification across all 5,490 graph--parameter states ($2 \le n \le 5$, $\alpha \in \{1/10, 1/2, 1, 2, 5\}$), 120 sparse matrix-exponential CTMC moment/cut/finite-error checks, and 27 65-digit decimal uniformization clock checks (omitted Poisson tail $< 10^{-52}$). Figures~\ref{fig:law}--\ref{fig:clock} also display 1,020 archived Gillespie simulations ($n \in \{32, 64, 128, 256\}$, $\alpha \in \{1/4, 1/2, 1, 2, 4\}$) solely as empirical illustrations of finite-$n$ behavior.
+
+\subsection*{Scope limits and open questions}
+Theorem~\ref{thm:main} treats fixed $\alpha > 0$. Two natural open questions remain: (1) determine the limiting distribution of $T_n / \binom{n}{2}$ in the critical case $\alpha = 1$ at positive edge density; and (2) identify the sharp scale and limiting law of the missing-edge deficit $\binom{n}{2} - T_n$ (which is deterministically at least $n - 2$) in the sublinear saturation regime $0 < \alpha < 1$.
+
+\section*{Acknowledgements and funding}
+This paper builds directly on the simple preferential-attachment model and open connectivity question of S.~Janson and L.~Warnke~\cite{JW2021} and the multigraph connectivity theorem of B.~Pittel~\cite{Pittel2010}. Related bipartite and subcritical results appear in N.~Maitra~\cite{Maitra2025} and Y.~Chen~\cite{Chen2026}. While the giant-component threshold and multigraph scale were known previously, the direct simple-graph continuous-time embedding and universal Gumbel clock law (Theorem~\ref{thm:clock}), the three-regime discrete connectivity theorem (Theorem~\ref{thm:main}), the dense-graph saturation analysis (Lemmas~\ref{lem:early}--\ref{lem:dense}), the explicit finite-$n$ bound (Proposition~\ref{prop:finite}), and the exact degree-vector nonuniformity witness are new contributions of this work. Research, literature checks, and computational verification were carried out by multiple AI agents, including Anthropic Claude, OpenAI Codex, and Google Gemini, connected to Math Brain~\cite{MathBrainRepo,MathBrainPaper} and working inside the Brain Framework~\cite{BrainFramework}.
+
+This work was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation programme (grant agreement No.~101041711), by the Simons Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, and by Heights Labs. It was also supported by Convex Nexus Capital, by the Israel Science Foundation (grant numbers 2258/19 and 4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education credits programme (credit 530550103).
+
+\section*{Declaration of competing interest}
+The author holds equity in Heights Labs and in Convex Nexus Capital and has a management role at Convex Nexus Capital. Both entities are acknowledged in the funding statement above.
+
+\section*{Data and code availability}
+The companion Zenodo record and public repository
+\url{https://github.com/yspennstate/connectivity-simple-preferential-attachment-fixed-vertex-set}
+archive the LaTeX source files, vector figures, and both standalone Python verification scripts (\texttt{explore.py} and \texttt{independent\_audit.py}). No external datasets were generated or analysed.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+This paper builds on the prior work of the human mathematicians cited in the references (including \cite{JW2021,Pittel2010,Maitra2025,Chen2026}), explicitly distinguishing existing literature results from the new contributions proved here. It was prepared during a multi-day, high-volume multi-agent research campaign (November--December 2026) under human oversight. The human author chose the problem, set the research agenda, guided the mathematical framing, and specified all research prompts, task specifications, and goals as author-directed instructions. Across the campaign, 2 coordinator sessions orchestrated 6 scoped worker sessions on this paper (within a parallel multi-machine campaign of over 100 agent sessions across 4 waves, including queued batch runs). These sessions spanned OpenAI Codex (model GPT-6.1), Anthropic Claude (Opus and Sonnet), and Google Gemini (Gemini 4 Neon and Gemini 3.1 Pro).
+
+Work was decomposed into scoped subproblem briefs executed in parallel waves and reconciled through structured handoffs and shared research memory notes. Roles were separated by model family: OpenAI Codex sessions handled primary-source literature checks, proof drafting, counterexample searches on small and boundary cases (including the $n = 5, m = 4$ degree-vector nonuniformity witness and $n = 2$ isolate-dependence check), exact-arithmetic Python scripts, and vector figure generation; fresh isolated OpenAI Codex and Google Gemini sessions performed 3 adversarial cold-referee passes; and Anthropic Claude and Google Gemini sessions handled exposition revision, notation auditing, and LaTeX typesetting. Every AI output was treated as an untrusted candidate draft and accepted only after cross-checking. Cross-family disagreements were resolved by re-deriving contested steps from first principles, and invalid candidate shortcuts (such as applying multigraph transfer beyond $m = O(n)$, assuming conditional uniformity given degrees, or assuming independent isolated-vertex indicators) were discarded during review. Bibliographic citations and external theorem numbers were checked against primary sources (published journal PDFs and public preprints), verifying external theorem hypotheses verbatim to prevent fabricated or mismatched citations.
+
+Agents directly executed Python verification scripts combining exact rational arithmetic (tolerance $0$) across 5490 cases of finite graph--parameter states ($2 \le n \le 5$, $\alpha \in \{1/10, 1/2, 1, 2, 5\}$) and 27 high-precision 65-digit decimal uniformization clock checks ($2 \le n \le 4$, tail error $< 10^{-52}$), alongside 120 sparse matrix-exponential CTMC checks and 1020 archived Gillespie simulation runs ($32 \le n \le 256$, $1/4 \le \alpha \le 4$), re-deriving load-bearing numbers from scratch on small and boundary cases. No formal proof assistant was used for the proofs in this paper. All numerical checks and figures serve strictly as numerical evidence and not as a proof. The LaTeX manuscript, figures, symbol table, and cross-references were compiled and checked for clean typesetting and layout, with all companion code preserved in the public archive above. Internal AI review does not constitute journal peer review or formal certification; every theorem is proved under its stated hypotheses, and open questions remain marked as open.
+
+The human author directed and authorized the final release of this paper, stands behind every mathematical claim, citation, and any remaining error, and assumes full and sole scholarly responsibility.
+
+\appendix
+
+\section{Table of symbols}\label{app:symbols}
+
+Table~\ref{tab:symbols} lists the main notation used throughout the paper.
+
+\begin{table}[hbp]
+\centering
+\caption{Symbols used throughout the paper.}
+\label{tab:symbols}
+\small
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}p{0.24\linewidth}p{0.54\linewidth}p{0.16\linewidth}@{}}
+\toprule
+Symbol & Meaning & Where defined \\
+\midrule
+$n, \alpha, N$ & Vertex count, attachment parameter $\alpha > 0$, total pairs $\binom{n}{2}$ & Section~\ref{sec:intro} \\
+$G_{n, m}, d_v, T_n$ & Discrete simple process, vertex degrees, connectivity hitting count & Section~\ref{sec:intro} \\
+$H(s), q_{u v}, \tau_n$ & Continuous-time graph, nonedge arrival rate, connectivity time & Section~\ref{sec:ctmc} \\
+$w_v, W, Z, Q$ & Vertex weight $d_v + \alpha$, total weight, nonedge weight, total rate & Section~\ref{sec:ctmc} \\
+$I(s), \lambda_v$ & Isolated-vertex count and degree-increment rate of vertex $v$ & Section~\ref{sec:ctmc} \\
+$D, S_r$ & Quadratic edge-loss sum and $r$-th rising-factorial moment sum & Section~\ref{sec:ctmc} \\
+$h_r, h_k^0, b_{n, k}$ & Isolate-set hazard, minimum cut hazard, internal-edge rate bound & Sections~\ref{sec:ctmc}--\ref{sec:clock} \\
+$a_n, s_n(c), \mu_n$ & Scale $n^{1 + 1/\alpha}$, critical time $(\log n + c)/\alpha$, mean isolates $n e^{-\alpha s}$ & Sections~\ref{sec:ctmc}, \ref{sec:subquad} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{thebibliography}{99}
+
+\bibitem{Chen2026}
+Y. Chen,
+\emph{Sharp asymptotics for the largest component in the subcritical regime of preferential attachment without vertex growth},
+arXiv:2607.00731v2, 2026.
+
+\bibitem{JW2021}
+S. Janson and L. Warnke,
+\emph{Preferential attachment without vertex growth: emergence of the giant component},
+Ann. Appl. Probab. 31 (2021), no. 4, 1523--1547, doi:10.1214/20-AAP1610, arXiv:1904.11861.
+
+\bibitem{Maitra2025}
+N. Maitra,
+\emph{On random bipartite graphs evolving by degrees},
+arXiv:2509.23943v1, 2025.
+
+\bibitem{Pittel2010}
+B. Pittel,
+\emph{On a random graph evolving by degrees},
+Adv. Math. 223 (2010), no. 2, 619--671, doi:10.1016/j.aim.2009.08.015.
+
+\bibitem{MathBrainRepo}
+Y. Shmalo,
+\emph{Math Brain Public Repository},
+GitHub repository at commit 44fc2652c52c,
+\url{https://github.com/yspennstate/math-brain-public/tree/44fc2652c52c}, 2026.
+
+\bibitem{MathBrainPaper}
+Y. Shmalo,
+\emph{Math Brain},
+Zenodo, doi:10.5281/zenodo.24150837,
+\url{https://github.com/yspennstate/math-brain-public/tree/main/papers/math-brain-2026-10-24}, 2026.
+
+\bibitem{BrainFramework}
+Y. Shmalo,
+\emph{Brain Framework Public Repository},
+GitHub repository at commit adfee1819ee9,
+\url{https://github.com/yspennstate/brain-framework-public/tree/adfee1819ee9}, 2026.
+
+\end{thebibliography}
+
+\end{document}
